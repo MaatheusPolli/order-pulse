@@ -50,7 +50,10 @@ jobs:
 
   e2e:
     name: E2E (Playwright + axe)
-    runs-on: ubuntu-latest
+    # Fixado em 24.04: o Playwright ainda não suporta a imagem ubuntu-26.04
+    # que o "ubuntu-latest" passou a usar ("does not support chromium on
+    # ubuntu26.04-x64"). Rever quando o Playwright adicionar suporte a 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
