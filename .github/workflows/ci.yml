@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -11,11 +11,11 @@ concurrency:
 
 jobs:
   quality:
-    name: Lint, typecheck e testes unitários
+    name: Lint, typecheck e testes unitÃ¡rios
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -31,11 +31,11 @@ jobs:
           retention-days: 7
 
   build:
-    name: Build e orçamento de bundle
+    name: Build e orÃ§amento de bundle
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -50,13 +50,13 @@ jobs:
 
   e2e:
     name: E2E (Playwright + axe)
-    # Fixado em 24.04: o Playwright ainda não suporta a imagem ubuntu-26.04
+    # Fixado em 24.04: o Playwright ainda nÃ£o suporta a imagem ubuntu-26.04
     # que o "ubuntu-latest" passou a usar ("does not support chromium on
     # ubuntu26.04-x64"). Rever quando o Playwright adicionar suporte a 26.04.
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -75,7 +75,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
           name: dist
