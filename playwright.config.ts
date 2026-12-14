@@ -1,6 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4173;
 
 /**
  * E2E contra o build de demonstração (API mockada no service worker via MSW):
@@ -8,6 +7,7 @@ const PORT = 4173;
  */
 export default defineConfig({
   testDir: './tests/e2e',
+  globalSetup: './tests/e2e/setup.mjs',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -22,10 +22,4 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /a11y\.spec\.ts/ },
   ],
-  webServer: {
-    command: `npm run build:demo && npm run preview -- --port ${PORT}`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-  },
 });
