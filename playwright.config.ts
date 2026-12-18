@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const chromeExecutable = process.env.CHROME_EXECUTABLE_PATH;
+const browserOptions = chromeExecutable ? { launchOptions: { executablePath: chromeExecutable } } : {};
 
 /**
  * E2E contra o build de demonstração (API mockada no service worker via MSW):
@@ -19,7 +21,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /a11y\.spec\.ts/ },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], ...browserOptions } },
+    { name: 'mobile', use: { ...devices['Pixel 7'], ...browserOptions }, testMatch: /a11y\.spec\.ts/ },
   ],
 });
